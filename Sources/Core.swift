@@ -42,7 +42,7 @@ struct Vertex {
 }
 struct Instance { var m: M4; var tint: V4; var p: V4 }
 
-enum Mat { static let plain: UInt8 = 0, house: UInt8 = 1, brick: UInt8 = 2, shop: UInt8 = 3, office: UInt8 = 4, apart: UInt8 = 5, stone: UInt8 = 6, industrial: UInt8 = 7, church: UInt8 = 8, slate: UInt8 = 9, flat: UInt8 = 10, road: UInt8 = 11, pavement: UInt8 = 12, path: UInt8 = 13, terrain: UInt8 = 14, far: UInt8 = 15, rail: UInt8 = 16, paint: UInt8 = 17, glass: UInt8 = 18, head: UInt8 = 19, tail: UInt8 = 20, siren: UInt8 = 21, leaf: UInt8 = 22, lamp: UInt8 = 23, metal: UInt8 = 24, signal: UInt8 = 25, shard: UInt8 = 26, concrete: UInt8 = 27, taxi: UInt8 = 28, clock: UInt8 = 29, bark: UInt8 = 30, cloth: UInt8 = 31, skin: UInt8 = 32, hair: UInt8 = 33, tyre: UInt8 = 34 }
+enum Mat { static let plain: UInt8 = 0, house: UInt8 = 1, brick: UInt8 = 2, shop: UInt8 = 3, office: UInt8 = 4, apart: UInt8 = 5, stone: UInt8 = 6, industrial: UInt8 = 7, church: UInt8 = 8, slate: UInt8 = 9, flat: UInt8 = 10, road: UInt8 = 11, pavement: UInt8 = 12, path: UInt8 = 13, terrain: UInt8 = 14, far: UInt8 = 15, rail: UInt8 = 16, paint: UInt8 = 17, glass: UInt8 = 18, head: UInt8 = 19, tail: UInt8 = 20, siren: UInt8 = 21, leaf: UInt8 = 22, lamp: UInt8 = 23, metal: UInt8 = 24, signal: UInt8 = 25, shard: UInt8 = 26, concrete: UInt8 = 27, taxi: UInt8 = 28, clock: UInt8 = 29, bark: UInt8 = 30, cloth: UInt8 = 31, skin: UInt8 = 32, hair: UInt8 = 33, tyre: UInt8 = 34, sign: UInt8 = 35, trim: UInt8 = 36 }
 
 struct Mesh {
     var v: [Vertex] = []; var i: [UInt32] = []

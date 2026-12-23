@@ -15,6 +15,14 @@ You're Ro Magill, courier for Nan Bridie's home bakery, and Crumb Corp wants to 
 ![A sports car in front of a yellow shipyard gantry crane](docs/cranes.jpg)
 *A Causeway GT below the shipyard cranes on Queen's Island.*
 
+**See the sights.** Titanic Belfast, City Hall, the Albert Clock, the Grand Opera House, Queen's and the Waterfront Hall are all modelled by hand, and the shops in between have names worth slowing down for.
+
+![Ro on the plaza in front of Titanic Belfast](docs/titanic.jpg)
+*Titanic Belfast, with its name in steel on the plaza.*
+
+![Ro on Great Victoria Street beside the Grand Opera House](docs/opera.jpg)
+*Great Victoria Street and the Grand Opera House.*
+
 **Mind the Peelers.** Crash into people, or borrow a car that isn't yours, and the police come after you. Break their line of sight and keep moving until they give up. Getting lifted costs £75.
 
 ![A police car on a wet street at night outside St Anne's Cathedral](docs/cathedral.jpg)
@@ -50,7 +58,7 @@ Native macOS open-world game in Swift and Metal. No Xcode project needed, only t
 - `Resources/belfast.dat` the converted city
 - `Resources/tex/` photo-scanned CC0 materials from [Poly Haven](https://polyhaven.com); `tools/fetch_textures.sh` re-downloads them
 - `tools/fetch.py` downloads the raw map data; `tools/convert/main.swift` turns it into `belfast.dat`
-- `build/game`-style playtests: `"Wee Buns.app/Contents/MacOS/WeeBuns" --test walk|drive|traffic|police|jobs|map|perf|views|models|landmarks|physics|soak`, run from this folder (`SEED=n` varies the soak)
+- `build/game`-style playtests: `"Wee Buns.app/Contents/MacOS/WeeBuns" --test walk|drive|traffic|police|jobs|map|perf|views|models|landmarks|buildings|physics|soak`, run from this folder (`SEED=n` varies the soak)
 
 Known issue: the app was once seen closing by itself; cause not found. `--test soak` has not reproduced it, and map lookups are now guarded against out-of-range and non-finite positions, which were the likeliest triggers.
 

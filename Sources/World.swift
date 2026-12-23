@@ -1,7 +1,7 @@
 import Foundation
 import simd
 
-struct Building { var kind = 0, roof = 0, levels = 0; var seed: UInt8 = 0; var col = V4(1,1,1,1); var h: Float = 0, minH: Float = 0, roofH: Float = 0, ridge: Float = 0; var rings: [[V2]] = []; var skip: [[Bool]] = []; var c = V2.zero; var area: Float = 0 }
+struct Building { var kind = 0, roof = 0, levels = 0; var seed: UInt8 = 0; var col = V4(1,1,1,1); var h: Float = 0, minH: Float = 0, roofH: Float = 0, ridge: Float = 0; var rings: [[V2]] = []; var skip: [[Bool]] = []; var c = V2.zero; var area: Float = 0; var hide = false }
 struct RoadNode { var p: V2; var y: Float; var lift: Float; var flag: UInt8 }
 struct Road { var cls: Int, lanes: Int; var one: Bool, bridge: Bool, side: Bool; var width: Float, speed: Float; var name: String; var n: [Int32]; var cum: [Float] = [] }
 struct Place { var name: String; var kind: Int; var p: V2 }
@@ -61,7 +61,7 @@ final class World {
             let L = simd_distance(pa,pc)
             if r.cls <= 7 { adj[a].append(Edge(to: Int32(c), road: Int32(k), len: L, fwd: true)); if !r.one { adj[c].append(Edge(to: Int32(a), road: Int32(k), len: L, fwd: false)) } }
             if r.cls >= 2 && r.cls <= 9 && r.cls != 7 && (r.side || r.cls >= 8) { walk[a].append(Edge(to: Int32(c), road: Int32(k), len: L, fwd: true)); walk[c].append(Edge(to: Int32(a), road: Int32(k), len: L, fwd: false)) } } }
-        groundTurrets()
+        groundTurrets(); bespoke()
         for (k,t) in trees.enumerated() { chunkT[chunk(t)].append(Int32(k)); qTree[qc(t)].append(Int32(k)) }
     }
     /// Some mapped turrets start in mid-air because the building below is only a rough outline. Extend those down to
