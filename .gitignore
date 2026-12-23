@@ -1,0 +1,5 @@
+.DS_Store
+build/
+Wee Buns.app/
+# raw downloads: recreate with python3 tools/fetch.py (only needed to rebuild belfast.dat)
+data_raw/
