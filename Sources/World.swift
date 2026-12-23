@@ -61,7 +61,19 @@ final class World {
             let L = simd_distance(pa,pc)
             if r.cls <= 7 { adj[a].append(Edge(to: Int32(c), road: Int32(k), len: L, fwd: true)); if !r.one { adj[c].append(Edge(to: Int32(a), road: Int32(k), len: L, fwd: false)) } }
             if r.cls >= 2 && r.cls <= 9 && r.cls != 7 && (r.side || r.cls >= 8) { walk[a].append(Edge(to: Int32(c), road: Int32(k), len: L, fwd: true)); walk[c].append(Edge(to: Int32(a), road: Int32(k), len: L, fwd: false)) } } }
+        groundTurrets()
         for (k,t) in trees.enumerated() { chunkT[chunk(t)].append(Int32(k)); qTree[qc(t)].append(Int32(k)) }
+    }
+    /// Some mapped turrets start in mid-air because the building below is only a rough outline. Extend those down to
+    /// whatever is beneath them, but leave anything above a road alone: that is an archway or a footbridge.
+    private func groundTurrets() {
+        func inside(_ p: V2, _ r: [V2]) -> Bool { var c = false, j = r.count-1; for i in r.indices { if (r[i].y > p.y) != (r[j].y > p.y) && p.x < (r[j].x-r[i].x)*(p.y-r[i].y)/(r[j].y-r[i].y)+r[i].x { c.toggle() }; j = i }; return c }
+        for k in buildings.indices.filter({ buildings[$0].minH > 2.2 && buildings[$0].area < 150 }).sorted(by: { buildings[$0].minH < buildings[$1].minH }) {
+            let b = buildings[k], cx = chunk(b.c)%cw, cy = chunk(b.c)/cw; var top: Float = 0
+            for j in max(0,cy-1)...min(chh-1,cy+1) { for i in max(0,cx-1)...min(cw-1,cx+1) { for o in chunkB[j*cw+i] where Int(o) != k { let q = buildings[Int(o)]; if q.minH < b.minH && q.h+q.roofH > top && inside(b.c,q.rings[0]) { top = q.h+q.roofH } } } }
+            if top >= b.minH-1.5 || surface(b.c,height(b.c)).road >= 0 { continue }
+            let old = b.minH; buildings[k].minH = max(0,top-0.5); buildings[k].levels = max(b.levels,min(30,Int(Float(max(1,b.levels))*(b.h-buildings[k].minH)/max(1,b.h-old))))
+            if buildings[k].minH < 2.2 { let g = height(b.c); for r in b.rings { for e in r.indices { addWall(Wall(a: r[e], b: r[(e+1)%r.count], y0: g-3, y1: g+b.h)) } } } }
     }
     func addWall(_ w: Wall) { eachCell(w.a, w.b, 0.5) { qWall[$0].append(w) } }
     func chunk(_ p: V2) -> Int { min(max(Int((p.x-x0)/World.CS),0),cw-1) + min(max(Int((p.y-z0)/World.CS),0),chh-1)*cw }
