@@ -42,12 +42,12 @@ final class Materials {
         "Thran & Sons","Sunday Best","Shankly's Shoes","Aran & Co","The Wedding Loft","Glad Rags","Wee Dotes Kidswear","Linen Quarter Suits","Boke Street Vintage","Kicks","Madam Rosa","The Hat Stand","Duds","Purdy Dresses",
         "The Dander Inn","Sliced Pan Cafe","Black Mountain Coffee","The Quare Brew","Cup O' Tay","The Snug","Farl & Bean","The Steeple Bar","Ormeau Roast","Wee Nook Cafe","The Hatfield Arms","Slipway Coffee","Tilly's Tearoom","The Lamplighter",
         "Fadge & Farl","The Butter Bap","Lough Fish Bar","Mourne Butchers","Pastie Supper","Greens Grocer","Soda Stop","Golden Chippy","The Sweetie Jar","Comber Spuds","Champ!","Dulse & Yellowman","The Cheese Press","Hot Loaf Bakery",
-        "","","","","GRAND OPERA HOUSE","","TITANIC",""]
+        "EUROPA","ULSTER MUSEUM","","","GRAND OPERA HOUSE","","TITANIC",""]
     static func drawSigns() -> [UInt8] { var px = [UInt8](repeating: 0, count: 1024*2048); let faces = ["Georgia-Bold","AvenirNext-Bold","Baskerville-Bold","GillSans-Bold","Futura-Medium","Didot-Bold","Copperplate-Bold"]
         px.withUnsafeMutableBytes { b in guard let c = CGContext(data: b.baseAddress!, width: 1024, height: 2048, bitsPerComponent: 8, bytesPerRow: 1024, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0) else { return }
             for (k,name) in shopNames.enumerated() where !name.isEmpty { let big = k >= 56; func line(_ s: CGFloat) -> CTLine { let f = CTFontCreateWithName((k == 62 ? "AvenirNextCondensed-Heavy" : big ? "Copperplate-Bold" : faces[k*5%7]) as CFString, s, nil); return CTLineCreateWithAttributedString(NSAttributedString(string: name, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): f, NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(gray: 1, alpha: 1)])) }
-                var l = line(46), r = CTLineGetBoundsWithOptions(l, .useGlyphPathBounds); let s = min(484/r.width, 48/r.height); l = line(46*min(s, k == 62 ? 9 : 1.15)); r = CTLineGetBoundsWithOptions(l, .useGlyphPathBounds)
-                let sx: CGFloat = k == 62 ? 484/r.width : 1; c.saveGState(); c.translateBy(x: CGFloat(k%2)*512+256, y: 2048-CGFloat(k/2)*64-32); c.scaleBy(x: sx, y: 1); c.textPosition = CGPoint(x: -r.midX, y: -r.midY); CTLineDraw(l, c); c.restoreGState() } }
+                var l = line(46), r = CTLineGetBoundsWithOptions(l, .useGlyphPathBounds); let s = min(484/r.width, 48/r.height); l = line(46*min(s, k == 62 || k == 56 ? 9 : 1.15)); r = CTLineGetBoundsWithOptions(l, .useGlyphPathBounds)
+                let sx: CGFloat = k == 62 ? 484/r.width : k == 56 ? min(1.7,484/r.width) : 1; c.saveGState(); c.translateBy(x: CGFloat(k%2)*512+256, y: 2048-CGFloat(k/2)*64-32); c.scaleBy(x: sx, y: 1); c.textPosition = CGPoint(x: -r.midX, y: -r.midY); CTLineDraw(l, c); c.restoreGState() } }
         return px }
     /// A spray of overlapping leaves on twigs. Colour and coverage are drawn separately so the edges don't pick up a halo.
     static func drawLeaves(_ S: Int) -> [UInt8] {

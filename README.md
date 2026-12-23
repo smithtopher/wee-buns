@@ -15,13 +15,22 @@ You're Ro Magill, courier for Nan Bridie's home bakery, and Crumb Corp wants to 
 ![A sports car in front of a yellow shipyard gantry crane](docs/cranes.jpg)
 *A Causeway GT below the shipyard cranes on Queen's Island.*
 
-**See the sights.** Titanic Belfast, City Hall, the Albert Clock, the Grand Opera House, Queen's and the Waterfront Hall are all modelled by hand, and the shops in between have names worth slowing down for.
+**See the sights.** Titanic Belfast, City Hall, the Albert Clock, the Grand Opera House, Queen's, the Custom House, the Europa Hotel, the Ulster Museum and the Waterfront Hall are all modelled by hand, and the shops in between have names worth slowing down for.
 
 ![Ro on the plaza in front of Titanic Belfast](docs/titanic.jpg)
 *Titanic Belfast, with its name in steel on the plaza.*
 
 ![Ro on Great Victoria Street beside the Grand Opera House](docs/opera.jpg)
 *Great Victoria Street and the Grand Opera House.*
+
+![Ro looking up at the Europa Hotel, with the Grand Opera House beyond](docs/europa.jpg)
+*The Europa Hotel, with the Grand Opera House just up the street.*
+
+![Ro in the square in front of the Custom House](docs/custom.jpg)
+*The Custom House and its speakers' steps.*
+
+![Ro on the grass in Botanic Gardens facing the Ulster Museum](docs/museum.jpg)
+*The Ulster Museum in Botanic Gardens: half classical, half concrete.*
 
 **Mind the Peelers.** Crash into people, or borrow a car that isn't yours, and the police come after you. Break their line of sight and keep moving until they give up. Getting lifted costs £75.
 
